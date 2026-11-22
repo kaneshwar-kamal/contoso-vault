@@ -1,0 +1,18 @@
+#1
+print(4/2)
+print(2**10)
+print("Q3"+"Budget")
+
+#2
+print("B" < "A")
+print("Contoso" > "contoso")
+print("A" <= "M" <= "Z")
+
+
+#3
+is_shared = True
+size_in_megabytes = 2.5
+
+print(is_shared and size_in_megabytes > 10)
+print(is_shared or size_in_megabytes > 10)
+print(not is_shared)
