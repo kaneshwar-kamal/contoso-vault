@@ -1,46 +1,69 @@
-ALPHABET_SIZE = 26
+# Kaneshwar - Note 02 Caesar Cipher
 
-message: str = input("Enter a message:")
-key: int = int(input("Enter a key:"))
+# Declare and initialise variables
+ALPHABET_SIZE: int = 26
+message: str = ""
+key: int = 0
+cipher_text: str = ""
+plain_text: str = ""
+character: str = ""
+shifted: int = 0
 
-ciphertext = ""
+# Read inputs
+message = input("Message: ")
+key = int(input("Key: "))
 
-#Encryption loop
-for character in message:
+# Key msut be between 0 to 25 (Including 0 to 25)
+if (0 <= key <= 25):
 
-    if "A" <= character <= "Z":
-        shifted = ord(character) + key
-        if shifted > ord("Z"):
-            shifted -= ALPHABET_SIZE
-        ciphertext += chr(shifted)
-    elif "a" <= character <= "z":
+    #Encryption loop
+    for character in message:
+
+        #Encrypt UpperCase characters (A to Z)
+        if "A" <= character <= "Z":
+            shifted = ord(character) + key
+            if shifted > ord("Z"):
+                shifted -= ALPHABET_SIZE
+            cipher_text += chr(shifted)
+
+        #Encrypt LowerCase characters (a to z)
+        elif "a" <= character <= "z":
             shifted = ord(character) + key
             if shifted > ord("z"):
                 shifted -= ALPHABET_SIZE
-            ciphertext += chr(shifted)
-    else:
-        ciphertext += character
+            cipher_text += chr(shifted)
 
-print(ciphertext)
+        # Non alphabetical characters wont be encrypted. They will be concatinated as it is.
+        else:
+            cipher_text += character
 
-plaintext = ""
+    #Decryption loop
+    for character in cipher_text:
 
-#Decryption loop
-for character in ciphertext:
+        # Decrypt UpperCase characters (A to Z)
+        if "A" <= character <= "Z":
+            shifted = ord(character) - key
+            if shifted < ord("A"):
+                shifted += ALPHABET_SIZE
+            plain_text += chr(shifted)
 
-    if "A" <= character <= "Z":
-        shifted = ord(character) - key
-        if shifted < ord("A"):
-            shifted += ALPHABET_SIZE
-        plaintext += chr(shifted)
-    if "a" <= character <= "z":
+        # Decrypt LowerCase characters (a to z)
+        elif "a" <= character <= "z":
             shifted = ord(character) - key
             if shifted < ord("a"):
                 shifted += ALPHABET_SIZE
-            plaintext += chr(shifted)
-    else:
-        plaintext += character
+            plain_text += chr(shifted)
 
-print(plaintext)
+        # Non alphabetical characters wont be decrypted. They will be concatinated as it is.
+        else:
+            plain_text += character
 
-#assert plaintext == message, "Assertion Failed"
+    # Display final outputs
+    print("Ciphertext: " + cipher_text)
+    print("Plaintext: " + plain_text)
+
+    # Check whether both the encrypted and decrypted messages are the same or not
+    assert plain_text == message, "Assertion Failed"
+
+else:
+    print("Invalid Key. Key must be between 0 to 25")
