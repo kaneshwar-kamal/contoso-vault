@@ -2,16 +2,20 @@
 
 # Declare and initialise variables
 ALPHABET_SIZE: int = 26
-message: str = ""
-key: int = 0
 cipher_text: str = ""
 plain_text: str = ""
-character: str = ""
 shifted: int = 0
+message: str = ""
+key: int = 0
+key_input: str = ""
+character: str = ""
 
 # Read inputs
 message = input("Message: ")
-key = int(input("Key: "))
+key_input = input("Key: ").strip()
+
+# Key cant contain any other chracters or empty
+key = int(key_input) if key_input != "" and key_input.isdigit() else -1
 
 # Key msut be between 0 to 25 (Including 0 to 25)
 if (0 <= key <= 25):
