@@ -34,3 +34,12 @@ def shift_char(character: str, key: int) -> str:
     else:
         return character
 
+#Function to encrypt and decrypt the message
+def encrypt(message: str, key: int) -> str:
+    cipher_text: str = ""
+    for character in message:
+        cipher_text += shift_char(character, key)
+    return cipher_text
+
+def decrypt(cipher_text: str, key: int) -> str:
+    return encrypt(cipher_text, -key)
