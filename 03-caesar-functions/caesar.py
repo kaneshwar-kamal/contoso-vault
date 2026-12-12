@@ -1,4 +1,4 @@
-# Kaneshwar - Note 02 Caesar Cipher
+# Kaneshwar - Note 03 Caesar Cipher
 
 # Declare and initialise variables
 ALPHABET_SIZE: int = 26
@@ -41,5 +41,20 @@ def encrypt(message: str, key: int) -> str:
         cipher_text += shift_char(character, key)
     return cipher_text
 
-def decrypt(cipher_text: str, key: int) -> str:
-    return encrypt(cipher_text, -key)
+def decrypt(ciphertext: str, key: int) -> str:
+    return encrypt(ciphertext, -key)
+
+# Read inputs
+message = input("Message: ")
+key_input = input("Key: ")
+
+# Call functions and get the encrypted and decrypted messages
+cipher_text = encrypt(message, int(key_input))
+plain_text = decrypt(cipher_text, int(key_input))
+
+# Display final outputs
+print("Ciphertext: " + cipher_text)
+print("Plaintext: " + plain_text)
+
+# Check whether both the encrypted and decrypted messages are the same or not
+assert plain_text == message, "Assertion Failed"
