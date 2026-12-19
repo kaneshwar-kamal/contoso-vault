@@ -14,7 +14,7 @@ def shift_char(character: str, key: int) -> str:
     position: int = 0
     shifted_position: int = 0
 
-    #Encrypt lowerCase characters (A to Z)
+    #Encrypt UpperCase characters (A to Z)
     if character.isupper() and character.isalpha():
         position = ord(character) - ord("A")
         shifted_position = (position + key) % ALPHABET_SIZE
@@ -22,12 +22,10 @@ def shift_char(character: str, key: int) -> str:
         return chr(shifted)
    
      #Encrypt LowerCase characters (a to z)
-    elif "a" <= character <= "z":
-        shifted = ord(character) + key
-        if shifted > ord("z"):
-            shifted -= ALPHABET_SIZE
-        if shifted < ord("a"):
-            shifted += ALPHABET_SIZE
+    elif character.isalpha():
+        position = ord(character) - ord("a")
+        shifted_position = (position + key) % ALPHABET_SIZE
+        shifted = ord("a") + shifted_position
         return chr(shifted)
     
     # Non alphabetical characters wont be encrypted. They will be concatinated as it is.
