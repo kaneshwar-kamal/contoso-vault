@@ -11,17 +11,17 @@ key_input: str = ""
 #Functions to shift a character by key value
 def shift_char(character: str, key: int) -> str:
     shifted: int = 0
+    position: int = 0
+    shifted_position: int = 0
 
-    #Encrypt uowerCase characters (A to Z)
-    if "A" <= character <= "Z":
-        shifted = ord(character) + key
-        if shifted > ord("Z"):
-            shifted -= ALPHABET_SIZE
-        if shifted < ord("A"):
-            shifted += ALPHABET_SIZE
+    #Encrypt lowerCase characters (A to Z)
+    if character.isupper() and character.isalpha():
+        position = ord(character) - ord("A")
+        shifted_position = (position + key) % ALPHABET_SIZE
+        shifted = ord("A") + shifted_position
         return chr(shifted)
-    
-    #Encrypt LowerCase characters (a to z)
+   
+     #Encrypt LowerCase characters (a to z)
     elif "a" <= character <= "z":
         shifted = ord(character) + key
         if shifted > ord("z"):
