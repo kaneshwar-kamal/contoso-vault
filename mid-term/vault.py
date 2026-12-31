@@ -1,12 +1,11 @@
 from caesar import decrypt, encrypt
 
+#Contant variables
+MINIMUM_KEY: int = 1
+MAXIMUM_KEY: int =25
+MAXIMUM_ATTEMPT: int = 3
 
-def create_document(
-    documents: list[dict],
-    title: str,
-    body: str,
-    key: int,
-) -> dict:
+def create_document(documents: list[dict], title: str, body: str, key: int) -> dict:
     document: dict = {
         "id": len(documents) + 1,
         "title": title,
@@ -17,6 +16,20 @@ def create_document(
 
     return document
 
+# Check the key, if it decrypts the document
+def check_key(document: dict, key: int) -> bool:
+    decrypted: str = decrypt(document["check"], key)
+    if decrypted == "CONTOSO-VAULT":
+        return True
+    else:
+        return False
+
+# Search the document list for matching ID
+def find_document(documents: list[dict], number: int) -> dict | None:
+    for document in documents:
+        if document["id"] == number:
+            return document
+    return None
 
 if __name__ == "__main__":
     documents: list[dict] = []
